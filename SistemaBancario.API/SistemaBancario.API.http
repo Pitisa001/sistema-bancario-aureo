@@ -1,0 +1,63 @@
+@SistemaBancario_API_HostAddress = http://localhost:5129
+@token = COLE_SEU_JWT_AQUI
+@contaId = 1
+
+### Health
+GET {{SistemaBancario_API_HostAddress}}/health
+
+### Registrar usuário (sempre Cliente)
+POST {{SistemaBancario_API_HostAddress}}/api/Auth/registrar
+Content-Type: application/json
+
+{
+  "nome": "Cliente de Teste",
+  "email": "cliente.teste@example.com",
+  "senha": "SenhaForte123!"
+}
+
+### Login
+POST {{SistemaBancario_API_HostAddress}}/api/Auth/login
+Content-Type: application/json
+
+{
+  "email": "cliente.teste@example.com",
+  "senha": "SenhaForte123!"
+}
+
+### Listar minhas contas
+GET {{SistemaBancario_API_HostAddress}}/api/Contas
+Authorization: Bearer {{token}}
+
+### Criar conta
+POST {{SistemaBancario_API_HostAddress}}/api/Contas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "tipo": 1,
+  "saldoInicial": 0
+}
+
+### Depositar
+POST {{SistemaBancario_API_HostAddress}}/api/Transacoes/{{contaId}}/depositar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "valor": 100,
+  "descricao": "Depósito de teste"
+}
+
+### Sacar
+POST {{SistemaBancario_API_HostAddress}}/api/Transacoes/{{contaId}}/sacar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "valor": 25,
+  "descricao": "Saque de teste"
+}
+
+### Extrato
+GET {{SistemaBancario_API_HostAddress}}/api/Transacoes/{{contaId}}/extrato
+Authorization: Bearer {{token}}
